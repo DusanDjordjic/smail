@@ -6,7 +6,7 @@
 ### DevLog
 
 - Dusan: 2025-08-04
-    - Napravio sam basic accept loop, da samo prihvata tcp konekcije cita nesto i vraca poruku hello.Sledeca stvar sto bi trebalo da uradimo je da uzmemo taj tcp stream i da probamo da **parsiramo SMTP client HELO poruku**. Za sad **za svaku konekciju cemo da pokrenemo novi thread** koji ce da se bavi tom konekcijom i kada se zavrsi da je ugasi kasnije to mozemo to napraviti malo bolje sa nekim channelima na primer. 
+    - Made a basic accept loop. For each connection we spawn a new thread (detaching it) that will serve the client and close the connection when its done. **Next thing we should do is try to parse a simple SMTP client HELO message**.
 
 
 ### TODO
@@ -14,5 +14,5 @@
 These are some things that will imporve the code quality:
 
 - Handle os signals and gracefully shutdown the server
-- Add logger librray for better logging
+- Add a logger library for better logging
 
